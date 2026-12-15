@@ -16,10 +16,16 @@ label{display:block;font-size:.78rem;color:var(--mu);margin-bottom:2px}
 input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);-webkit-user-select:text;user-select:text}
 .st{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mu);margin-top:8px;gap:8px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-right:5px}.dot.on{background:var(--ok)}.dot.w{background:var(--wr)}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.col{display:grid;gap:8px;align-content:start}.col h2{font-size:.95rem;margin:0;text-align:center;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.v{width:100%;min-height:68px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:700 .88rem/1.15 system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px}
-.v[data-t="Bus"]{background:#7a4fd0}.v[data-t="Camion combustible"]{background:#d1661f}.v[data-t="Camion arenero"]{background:#a0761a}.v[data-t="Otro camion"]{background:#5b6877}
-.rw{display:grid;grid-template-columns:1fr 46px;gap:6px}.m{border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--bad);font:700 .95rem system-ui,sans-serif}.m:active{background:var(--bg)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab{border-radius:12px;background:#334155;color:#fff;font:700 .95rem/1.2 system-ui,sans-serif;padding:10px 6px;overflow:hidden;text-align:center}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.cg{margin-top:8px}
+.gh{display:flex;justify-content:space-between;font-size:.85rem;margin:12px 2px 6px}.gh span{color:var(--mu);font-variant-numeric:tabular-nums;font-weight:700}
+.gr{display:grid;grid-template-columns:1fr;gap:8px;min-width:0}
+.v{width:100%;min-height:78px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:700 .86rem/1.15 system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px}
+.v[data-g="0"]{background:#1f6fd1}.v[data-g="1"]{background:#7a4fd0}.v[data-g="2"]{background:#d1661f}.v[data-g="3"]{background:#a0761a}.v[data-g="4"]{background:#2f7d7a}
+.rw{display:grid;grid-template-columns:1fr 40px;gap:5px;min-width:0}.m{border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--bad);font:700 .8rem system-ui,sans-serif}.m:active{background:var(--bg)}
 .v:active,.v.f{filter:brightness(1.25);transform:scale(.985)}
 .v b{font-size:1.8rem;font-variant-numeric:tabular-nums}
 .tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:600}
@@ -39,21 +45,13 @@ textarea{width:100%;height:110px;font:12px monospace;background:var(--bg);color:
  </div>
  <div class="st"><span><i class="dot" id="gd"></i><span id="gt">GPS: buscando…</span></span><span id="wk"></span></div>
 </div>
-<div class="big">
- <div class="col"><h2 id="h0">A</h2>
-  <div class="rw"><button class="v" data-d="0" data-t="Auto/Camioneta"><span>Auto / Camioneta</span><b id="c00">0</b></button><button class="m" data-d="0" data-t="Auto/Camioneta" aria-label="Restar uno">−1</button></div>
-  <div class="rw"><button class="v" data-d="0" data-t="Bus"><span>Bus</span><b id="c01">0</b></button><button class="m" data-d="0" data-t="Bus" aria-label="Restar uno">−1</button></div>
-  <div class="rw"><button class="v" data-d="0" data-t="Camion combustible"><span>Camión combustible</span><b id="c02">0</b></button><button class="m" data-d="0" data-t="Camion combustible" aria-label="Restar uno">−1</button></div>
-  <div class="rw"><button class="v" data-d="0" data-t="Camion arenero"><span>Camión arenero</span><b id="c03">0</b></button><button class="m" data-d="0" data-t="Camion arenero" aria-label="Restar uno">−1</button></div>
-  <div class="rw"><button class="v" data-d="0" data-t="Otro camion"><span>Otro camión</span><b id="c04">0</b></button><button class="m" data-d="0" data-t="Otro camion" aria-label="Restar uno">−1</button></div></div>
- <div class="col"><h2 id="h1">B</h2>
-  <div class="rw"><button class="v" data-d="1" data-t="Auto/Camioneta"><span>Auto / Camioneta</span><b id="c10">0</b></button><button class="m" data-d="1" data-t="Auto/Camioneta" aria-label="Restar uno">−1</button></div>
-  <div class="rw"><button class="v" data-d="1" data-t="Bus"><span>Bus</span><b id="c11">0</b></button><button class="m" data-d="1" data-t="Bus" aria-label="Restar uno">−1</button></div>
-  <div class="rw"><button class="v" data-d="1" data-t="Camion combustible"><span>Camión combustible</span><b id="c12">0</b></button><button class="m" data-d="1" data-t="Camion combustible" aria-label="Restar uno">−1</button></div>
-  <div class="rw"><button class="v" data-d="1" data-t="Camion arenero"><span>Camión arenero</span><b id="c13">0</b></button><button class="m" data-d="1" data-t="Camion arenero" aria-label="Restar uno">−1</button></div>
-  <div class="rw"><button class="v" data-d="1" data-t="Otro camion"><span>Otro camión</span><b id="c14">0</b></button><button class="m" data-d="1" data-t="Otro camion" aria-label="Restar uno">−1</button></div></div>
+<div class="bar">
+ <div class="tabs"><div class="tab" id="tb0"><b></b></div><div class="tab" id="tb1"><b></b></div></div>
+ <div class="cg"><button class="s" id="un" style="width:100%;padding:8px 10px;font-size:.85rem">Deshacer último</button></div>
 </div>
-<div class="tot"><span>Total del puesto: <span id="tt">0</span></span><button class="s" id="un">Deshacer último</button></div>
+<div id="grid"></div>
+<p class="msg" id="lg"></p>
+<div class="tot"><span>Total del puesto: <span id="tt">0</span></span></div>
 <p class="last" id="ls"></p>
 <div class="card">
  <button class="s" id="gu" style="width:100%;margin-bottom:8px;background:var(--ok);color:#fff;border-color:var(--ok)">Guardar</button>
@@ -62,13 +60,29 @@ textarea{width:100%;height:110px;font:12px monospace;background:var(--bg);color:
  <div class="st"><span>Guardados en este teléfono: <b id="n">0</b></span><button class="s d" id="cl">Borrar todo</button></div>
 </div>
 <datalist id="sdl"></datalist>
-<div class="card"><button class="s" id="sy" style="width:100%">Sincronizar con la planilla</button><p class="msg" id="sm"></p>
-<details><summary class="msg">Configurar planilla</summary><label for="su">Dirección del script</label><input id="su" placeholder="https://script.google.com/macros/s/.../exec"><label for="sk">Clave</label><input id="sk"></details></div>
 <div class="card"><b>Versiones guardadas</b><div id="vl"></div></div>
-<p class="last">Funciona sin internet. Abrí la página una vez con conexión, no la actualices en el campo y exportá el archivo cuando tengas señal. El GPS necesita permiso de ubicación.</p>
+<p class="last">Funciona sin internet una vez instalada. Exportá el CSV al terminar cada turno. El GPS necesita permiso de ubicación.</p>
 </main>
 <script>
-const KEY="conteo_vehiculos_v1",TIPOS=["Auto/Camioneta","Bus","Camion combustible","Camion arenero","Otro camion"],$=i=>document.getElementById(i);
+const KEY="conteo_vehiculos_v1",$=i=>document.getElementById(i);
+/* 5 grupos del Censo horario de clasificación vehicular: [clave guardada, texto del botón] */
+const GR=[
+ {n:"Livianos",c:[["Livianos","Livianos"]]},
+ {n:"Ómnibus",c:[["Ómnibus","Ómnibus"]]},
+ {n:"Camiones s/acoplado",c:[["Camión sin acoplado","Camión sin acoplado"]]},
+ {n:"Camiones con acoplado",c:[["Camión con acoplado","Camión con acoplado"]]},
+ {n:"Camiones semirremolques",c:[["Semirremolque","Semirremolque"]]}
+];
+/* Claves de la versión de 15 categorías: se siguen contando en el grupo que corresponde */
+const ALIAS={"Automóvil y jeep":"Livianos","Camionetas y pick-ups":"Livianos","Ómnibus 2 ejes":"Ómnibus","Ómnibus 3 y 4 ejes":"Ómnibus",
+ "Camión s/acoplado 11":"Camión sin acoplado","Camión s/acoplado 12 y 13":"Camión sin acoplado",
+ "Camión c/acoplado 11-11":"Camión con acoplado","Camión c/acoplado 11-12, 12-11 y 11-21":"Camión con acoplado","Camión c/acoplado 12-12, 12-21, 11-22 y 12-22":"Camión con acoplado","Camión c/acoplado 111":"Camión con acoplado",
+ "Semirremolque 112":"Semirremolque","Semirremolque 113":"Semirremolque","Semirremolque 122":"Semirremolque","Semirremolque 123":"Semirremolque","Semirremolque especiales":"Semirremolque"};
+const CAT={},CN={};GR.forEach((g,gi)=>g.c.forEach(a=>CAT[a[0]]={g:g.n,gi:gi,k:a[0]}));
+for(const o in ALIAS)CAT[o]=CAT[ALIAS[o]];
+const ck=t=>CAT[t]?CAT[t].k:t;
+const grupo=t=>(CAT[t]||{g:"Clasificación anterior"}).g;
+
 let S={p:"",s:["",""],r:[]},pos=null,posT=0;
 try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.r)S=x}catch(e){}
 if(typeof S.s==="string")S.s=[S.s,""];
@@ -77,9 +91,24 @@ const pad=n=>String(n).padStart(2,"0");
 function fh(t){const d=new Date(t);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
 function cur(){return S.r.filter(x=>x.p===S.p)}
 const nm=d=>S.s[d]||(d?"B":"A");
+function build(){const el=$("grid");el.textContent="";el.className="big";
+ [0,1].forEach(d=>{const gr=document.createElement("div");gr.className="gr";
+  GR.forEach((g,gi)=>g.c.forEach(a=>{const k=a[0],l=a[1];
+   const w=document.createElement("div");w.className="rw";
+   const b=document.createElement("button");b.className="v";b.dataset.g=gi;
+   const s=document.createElement("span");s.textContent=l;const n=document.createElement("b");CN[d+"|"+k]=n;b.append(s,n);
+   const m=document.createElement("button");m.className="m";m.setAttribute("aria-label","Restar uno: "+l);m.textContent="−1";
+   b.onclick=()=>{add(k,gi,1,d);b.classList.add("f");setTimeout(()=>b.classList.remove("f"),120)};
+   m.onclick=()=>add(k,gi,-1,d);
+   w.append(b,m);gr.appendChild(w)}));
+  el.appendChild(gr)})}
 function ui(){
- fdl();pm();$("p").value=S.p;$("s0").value=S.s[0];$("s1").value=S.s[1];const c=cur(),T=[0,0];
- for(let d=0;d<2;d++){$("h"+d).textContent=nm(d);TIPOS.forEach((t,i)=>{const n=c.filter(x=>(x.d||0)===d&&(x.t==="Camion"?"Otro camion":x.t)===t).reduce((a,x)=>a+(x.v||1),0);$("c"+d+i).textContent=n;T[d]+=n})}
+ fdl();$("p").value=S.p;$("s0").value=S.s[0];$("s1").value=S.s[1];
+ const c=cur(),T=[0,0],N={};let old=0;
+ c.forEach(x=>{const dd=x.d||0,q=x.v||1;T[dd]+=q;const k=ck(x.t);if(!CAT[x.t])old+=q;N[dd+"|"+k]=(N[dd+"|"+k]||0)+q});
+ for(const k in CN)CN[k].textContent=N[k]||0;
+ [0,1].forEach(i=>{const t=$("tb"+i);t.children[0].textContent=nm(i)});
+ $("lg").textContent=old?"Incluye "+old+" registros de una clasificación anterior, que cuentan en el total pero no en los botones.":"";
  $("tt").textContent=(T[0]+T[1])+" ("+nm(0)+": "+T[0]+" · "+nm(1)+": "+T[1]+")";$("n").textContent=S.r.length;
  const l=S.r[S.r.length-1];$("ls").textContent=l?"Último: "+(l.v<0?"−1 ":"")+l.t+" · "+(l.s||((l.d||0)?"B":"A"))+" · "+fh(l.h).slice(11)+(l.lat!=null?" · con GPS":" · sin GPS"):"Todavía no hay registros.";
 }
@@ -88,26 +117,21 @@ function gps(){
  navigator.geolocation.watchPosition(p=>{pos=p.coords;posT=Date.now();const a=Math.round(pos.accuracy);$("gd").className="dot "+(a<=30?"on":"w");$("gt").textContent="GPS: ±"+a+" m"},
  e=>{$("gd").className="dot";$("gt").textContent=e.code===1?"GPS sin permiso":"GPS sin señal"},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
 }
-document.querySelectorAll(".v").forEach(b=>b.addEventListener("click",()=>{
- S.p=$("p").value.trim();S.s=[canon($("s0").value),canon($("s1").value)];const d=+b.dataset.d,ok=pos&&Date.now()-posT<120000;
- S.r.push({h:Date.now(),t:b.dataset.t,d:d,p:S.p,s:nm(d),lat:ok?+pos.latitude.toFixed(6):null,lon:ok?+pos.longitude.toFixed(6):null,acc:ok?Math.round(pos.accuracy):null});
- save();ui();b.classList.add("f");setTimeout(()=>b.classList.remove("f"),120);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
-}));
-document.querySelectorAll(".m").forEach(b=>b.addEventListener("click",()=>{
- S.p=$("p").value.trim();S.s=[canon($("s0").value),canon($("s1").value)];const d=+b.dataset.d,T=b.dataset.t;
- const c=S.r.filter(x=>x.p===S.p&&(x.d||0)===d&&(x.t==="Camion"?"Otro camion":x.t)===T).reduce((a,x)=>a+(x.v||1),0);
- if(c<=0){$("ms").textContent="No hay nada que restar en esa categoría.";return}
- const ok=pos&&Date.now()-posT<120000;
- S.r.push({h:Date.now(),t:T,d:d,v:-1,p:S.p,s:nm(d),lat:ok?+pos.latitude.toFixed(6):null,lon:ok?+pos.longitude.toFixed(6):null,acc:ok?Math.round(pos.accuracy):null});
- save();ui();try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}
-}));
+function add(k,gi,sg,d){
+ S.p=$("p").value.trim();S.s=[canon($("s0").value),canon($("s1").value)];
+ if(sg<0){const c=S.r.filter(x=>x.p===S.p&&(x.d||0)===d&&ck(x.t)===k).reduce((a,x)=>a+(x.v||1),0);
+  if(c<=0){$("ms").textContent="No hay nada que restar en esa categoría.";return}}
+ const ok=pos&&Date.now()-posT<120000,r={h:Date.now(),t:k,d:d,p:S.p,s:nm(d),lat:ok?+pos.latitude.toFixed(6):null,lon:ok?+pos.longitude.toFixed(6):null,acc:ok?Math.round(pos.accuracy):null};
+ if(sg<0)r.v=-1;
+ S.r.push(r);save();ui();try{navigator.vibrate&&navigator.vibrate(sg<0?[20,40,20]:30)}catch(e){}
+}
 $("p").addEventListener("change",()=>{S.p=$("p").value.trim();save();ui()});
 ["s0","s1"].forEach((id,d)=>$(id).addEventListener("change",()=>{S.s[d]=canon($(id).value);save();ui()}));
-$("un").onclick=()=>{const i=S.r.map(x=>x.p===S.p).lastIndexOf(true);if(i>=0){const x=S.r[i];if(x.e){S.r.push(Object.assign({},x,{id:undefined,e:0,h:Date.now(),v:-(x.v||1)}))}else S.r.splice(i,1);save();ui()}};
+$("un").onclick=()=>{const i=S.r.map(x=>x.p===S.p).lastIndexOf(true);if(i>=0){const x=S.r[i];S.r.splice(i,1);save();ui()}};
 function csv(R){R=R||S.r;
  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
- const h=["puesto","sentido","fecha","hora","tipo","latitud","longitud","precision_m","cantidad"];
- return "\ufeff"+h.join(";")+"\n"+R.map(x=>{const f=fh(x.h);return [q(x.p),q(x.s||((x.d||0)?"B":"A")),f.slice(0,10),f.slice(11),q(x.t),x.lat==null?"":x.lat,x.lon==null?"":x.lon,x.acc==null?"":x.acc,x.v||1].join(";")}).join("\n");
+ const h=["puesto","sentido","fecha","hora","tipo","latitud","longitud","precision_m","cantidad","grupo"];
+ return "\ufeff"+h.join(";")+"\n"+R.map(x=>{const f=fh(x.h);return [q(x.p),q(x.s||((x.d||0)?"B":"A")),f.slice(0,10),f.slice(11),q(x.t),x.lat==null?"":x.lat,x.lon==null?"":x.lon,x.acc==null?"":x.acc,x.v||1,q(grupo(x.t))].join(";")}).join("\n");
 }
 const nom=()=>"conteo_"+(S.p||"puesto")+"_"+fh(Date.now()).slice(0,10)+".csv";
 function ver(t){const a=$("ta");a.hidden=false;a.value=csv();a.focus();a.select();$("ms").textContent=t||""}
@@ -118,27 +142,11 @@ $("cp").onclick=async()=>{if(!S.r.length){$("ms").textContent="No hay registros.
 $("sh").onclick=async()=>{if(!S.r.length){$("ms").textContent="No hay registros.";return}
  try{const f=new File([csv()],nom(),{type:"text/csv"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Conteo vehicular"});return}}catch(e){if(e&&e.name==="AbortError")return}
  ver("Este dispositivo no permite compartir archivos. Usá Descargar o copiá el texto.")};
-const CK="conteo_cfg_v1";let CF={u:"",k:"",sent:{}};try{Object.assign(CF,JSON.parse(localStorage.getItem(CK)||"{}"))}catch(e){}
+const CK="conteo_cfg_v1";let CF={sent:{}};try{Object.assign(CF,JSON.parse(localStorage.getItem(CK)||"{}"))}catch(e){}
 function saveCF(){try{localStorage.setItem(CK,JSON.stringify(CF))}catch(e){}}
 const nk=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 function canon(v){v=v.trim().replace(/\s+/g," ");if(!v)return"";const L=CF.sent[S.p]=CF.sent[S.p]||[],f=L.find(x=>nk(x)===nk(v));if(f)return f;L.push(v);saveCF();return v}
 function fdl(){const e=$("sdl");e.textContent="";(CF.sent[S.p]||[]).forEach(x=>{const o=document.createElement("option");o.value=x;e.appendChild(o)})}
-const pend=()=>S.r.filter(r=>!r.e);
-function pm(){$("sm").textContent="Pendientes de enviar: "+pend().length}
-const idf=r=>{if(!r.id)r.id=r.h+"-"+(r.d||0)+"-"+r.t.slice(0,3)};
-async function sync(){CF.u=$("su").value.trim();CF.k=$("sk").value.trim();saveCF();
- if(!CF.u||!CF.k){$("sm").textContent="Cargá la dirección del script y la clave en Configurar planilla.";return}
- S.r.forEach(idf);V.forEach(v=>v.r.forEach(idf));save();let P=pend();
- if(!P.length){$("sm").textContent="No hay registros pendientes.";return}
- $("sy").disabled=true;let n=0;
- try{while(P.length){const B=P.slice(0,150);
-  const rows=B.map(r=>{const f=fh(r.h);return{id:r.id,p:r.p,s:r.s||((r.d||0)?"B":"A"),fecha:f.slice(0,10),hora:f.slice(11),t:r.t,lat:r.lat==null?"":r.lat,lon:r.lon==null?"":r.lon,acc:r.acc==null?"":r.acc,q:r.v||1}});
-  const res=await fetch(CF.u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:CF.k,rows:rows})});
-  const j=await res.json();if(!j.ok)throw new Error(j.error||"respuesta inválida");
-  const ok=new Set(j.ids.map(String));B.forEach(r=>{if(ok.has(String(r.id))){r.e=1;n++}});save();P=P.slice(150)}
-  $("sm").textContent="Enviados "+n+". Pendientes: "+pend().length+"."}
- catch(e){save();$("sm").textContent="No se pudo enviar ("+e.message+"). Los registros siguen en el teléfono. Pendientes: "+pend().length+"."}
- $("sy").disabled=false}
 const VK="conteo_vehiculos_versiones_v1";let V=[];try{V=JSON.parse(localStorage.getItem(VK)||"[]")}catch(e){}
 function saveV(){localStorage.setItem(VK,JSON.stringify(V))}
 function dlFile(t,name){try{const u=URL.createObjectURL(new Blob([t],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$("ms").textContent="Descarga iniciada."}catch(e){$("ms").textContent="No se pudo descargar. Usá Copiar."}}
@@ -161,7 +169,7 @@ let armed=0;$("cl").onclick=()=>{if(!armed){armed=1;$("cl").textContent="Tocá d
  S.r=[];armed=0;$("cl").textContent="Borrar todo";save();ui();$("ta").hidden=true;$("ms").textContent="Registros borrados."};
 async function wake(){try{if(navigator.wakeLock){await navigator.wakeLock.request("screen");$("wk").textContent="Pantalla activa"}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wake()});
-$("su").value=CF.u;$("sk").value=CF.k;$("sy").onclick=sync;ui();renderV();gps();wake();
+build();ui();renderV();gps();wake();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script></body></html>
