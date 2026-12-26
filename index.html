@@ -24,7 +24,7 @@ input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--ln);bord
 .gh{display:flex;justify-content:space-between;font-size:.85rem;margin:12px 2px 6px}.gh span{color:var(--mu);font-variant-numeric:tabular-nums;font-weight:700}
 .gr{display:grid;grid-template-columns:1fr;gap:8px;min-width:0}
 .v{width:100%;min-height:78px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:700 .86rem/1.15 system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px}
-.v[data-g="0"]{background:#1f6fd1}.v[data-g="1"]{background:#7a4fd0}.v[data-g="2"]{background:#d1661f}.v[data-g="3"]{background:#a0761a}.v[data-g="4"]{background:#2f7d7a}
+.v[data-g="0"]{background:#1f6fd1}.v[data-g="1"]{background:#b0386b}.v[data-g="2"]{background:#7a4fd0}.v[data-g="3"]{background:#d1661f}.v[data-g="4"]{background:#a0761a}.v[data-g="5"]{background:#2f7d7a}
 .rw{display:grid;grid-template-columns:1fr 40px;gap:5px;min-width:0}.m{border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--bad);font:700 .8rem system-ui,sans-serif}.m:active{background:var(--bg)}
 .v:active,.v.f{filter:brightness(1.25);transform:scale(.985)}
 .v b{font-size:1.8rem;font-variant-numeric:tabular-nums}
@@ -68,13 +68,14 @@ const KEY="conteo_vehiculos_v1",$=i=>document.getElementById(i);
 /* 5 grupos del Censo horario de clasificación vehicular: [clave guardada, texto del botón] */
 const GR=[
  {n:"Livianos",c:[["Livianos","Livianos"]]},
+ {n:"Minibus/Combi",c:[["Minibus/Combi","Minibus/Combi"]]},
  {n:"Ómnibus",c:[["Ómnibus","Ómnibus"]]},
  {n:"Camiones s/acoplado",c:[["Camión sin acoplado","Camión sin acoplado"]]},
  {n:"Camiones con acoplado",c:[["Camión con acoplado","Camión con acoplado"]]},
  {n:"Camiones semirremolques",c:[["Semirremolque","Semirremolque"]]}
 ];
 /* Claves de la versión de 15 categorías: se siguen contando en el grupo que corresponde */
-const ALIAS={"Automóvil y jeep":"Livianos","Camionetas y pick-ups":"Livianos","Ómnibus 2 ejes":"Ómnibus","Ómnibus 3 y 4 ejes":"Ómnibus",
+const ALIAS={"Combis":"Minibus/Combi","Automóvil y jeep":"Livianos","Camionetas y pick-ups":"Livianos","Ómnibus 2 ejes":"Ómnibus","Ómnibus 3 y 4 ejes":"Ómnibus",
  "Camión s/acoplado 11":"Camión sin acoplado","Camión s/acoplado 12 y 13":"Camión sin acoplado",
  "Camión c/acoplado 11-11":"Camión con acoplado","Camión c/acoplado 11-12, 12-11 y 11-21":"Camión con acoplado","Camión c/acoplado 12-12, 12-21, 11-22 y 12-22":"Camión con acoplado","Camión c/acoplado 111":"Camión con acoplado",
  "Semirremolque 112":"Semirremolque","Semirremolque 113":"Semirremolque","Semirremolque 122":"Semirremolque","Semirremolque 123":"Semirremolque","Semirremolque especiales":"Semirremolque"};
